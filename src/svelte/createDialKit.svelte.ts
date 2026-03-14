@@ -15,9 +15,7 @@ export interface CreateDialOptions {
   onAction?: (action: string) => void;
 }
 
-export type DialKitValues<T> = T & {
-  readonly current: T;
-};
+export type DialKitValues<T> = T;
 
 let dialKitInstance = 0;
 
@@ -117,12 +115,6 @@ function buildReactiveValues<T extends DialConfig>(
       },
     });
   }
-
-  Object.defineProperty(result, 'current', {
-    get() {
-      return (prefix ? getPathValue(getValues(), prefix) : getValues()) as ResolvedValues<T>;
-    },
-  });
 
   return result as DialKitValues<ResolvedValues<T>>;
 }
