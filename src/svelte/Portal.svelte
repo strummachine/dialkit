@@ -3,7 +3,7 @@
 
   let { target = 'body', children } = $props<{ target?: string | HTMLElement | null; children?: Snippet }>();
 
-  let portalEl: HTMLDivElement | undefined;
+  let portalEl = $state<HTMLDivElement | null>(null);
 
   const resolveTarget = (): HTMLElement | null => {
     if (typeof document === 'undefined') return null;

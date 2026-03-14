@@ -9,7 +9,7 @@
 
   let isEditing = $state(false);
   let editValue = $state(value);
-  let colorInputRef: HTMLInputElement | undefined;
+  let colorInputRef = $state<HTMLInputElement | null>(null);
 
   const expandShorthandHex = (hex: string) => {
     if (hex.length !== 4) return hex;

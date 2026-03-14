@@ -12,7 +12,7 @@
     onChange: (value: string) => void;
   }>();
 
-  let containerRef: HTMLDivElement | undefined;
+  let containerRef = $state<HTMLDivElement | null>(null);
   const buttonRefs = new Map<string, HTMLButtonElement>();
   let pillReady = $state(false);
   let hasAnimated = false;

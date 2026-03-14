@@ -26,8 +26,8 @@
   let isCollapsed = $state(!defaultOpen);
   let contentHeight = $state<number | undefined>(undefined);
 
-  let contentRef: HTMLDivElement | undefined;
-  let panelRef: HTMLDivElement | undefined;
+  let contentRef = $state<HTMLDivElement | null>(null);
+  let panelRef = $state<HTMLDivElement | null>(null);
 
   const chevronRotation = new Spring(defaultOpen ? 0 : 180, { stiffness: 0.2, damping: 0.6 });
   const panelWidth = new Spring(defaultOpen ? 280 : 42, { stiffness: 0.2, damping: 0.62 });
