@@ -91,7 +91,7 @@
     style:left={`${pillLeft.current}px`}
     style:width={`${pillWidth.current}px`}
     style:visibility={pillReady ? 'visible' : 'hidden'}
-  />
+  ></div>
 
   {#each options as option (option.value)}
     <button

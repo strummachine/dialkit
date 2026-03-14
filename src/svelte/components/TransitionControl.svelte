@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { DialStore } from 'dialkit/store';
   import type { EasingConfig, SpringConfig, TransitionConfig } from 'dialkit/store';
   import Folder from './Folder.svelte';
@@ -17,15 +18,16 @@
     onChange: (value: TransitionConfig) => void;
   }>();
 
-  let mode = $state<CurveMode>(DialStore.getTransitionMode(panelId, path));
+  let mode = $state<CurveMode>(untrack(() => DialStore.getTransitionMode(panelId, path)));
   let editingEase = $state(false);
   let easeDraft = $state('');
 
   $effect(() => {
-    const unsub = DialStore.subscribe(panelId, () => {
+    const syncMode = () => {
       mode = DialStore.getTransitionMode(panelId, path);
-    });
-    return unsub;
+    };
+    syncMode();
+    return DialStore.subscribe(panelId, syncMode);
   });
 
   const isEasing = $derived(mode === 'easing');

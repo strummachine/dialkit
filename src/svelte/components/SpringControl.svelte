@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { DialStore } from 'dialkit/store';
   import type { SpringConfig } from 'dialkit/store';
   import Folder from './Folder.svelte';
@@ -14,13 +15,14 @@
     onChange: (spring: SpringConfig) => void;
   }>();
 
-  let mode = $state<'simple' | 'advanced'>(DialStore.getSpringMode(panelId, path));
+  let mode = $state<'simple' | 'advanced'>(untrack(() => DialStore.getSpringMode(panelId, path)));
 
   $effect(() => {
-    const unsub = DialStore.subscribe(panelId, () => {
+    const syncMode = () => {
       mode = DialStore.getSpringMode(panelId, path);
-    });
-    return unsub;
+    };
+    syncMode();
+    return DialStore.subscribe(panelId, syncMode);
   });
 
   const isSimpleMode = $derived(mode === 'simple');

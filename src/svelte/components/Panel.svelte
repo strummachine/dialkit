@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { Spring } from 'svelte/motion';
   import { DialStore } from 'dialkit/store';
   import type { DialValue, PanelConfig, Preset } from 'dialkit/store';
@@ -8,11 +9,14 @@
 
   let { panel, defaultOpen = true, inline = false } = $props<{ panel: PanelConfig; defaultOpen?: boolean; inline?: boolean }>();
 
+  const initialPanelId = untrack(() => panel.id);
+  const initialDefaultOpen = untrack(() => defaultOpen);
+
   let copied = $state(false);
-  let isPanelOpen = $state(defaultOpen);
-  let values = $state<Record<string, DialValue>>(DialStore.getValues(panel.id));
-  let presets = $state<Preset[]>(DialStore.getPresets(panel.id));
-  let activePresetId = $state<string | null>(DialStore.getActivePresetId(panel.id));
+  let isPanelOpen = $state(initialDefaultOpen);
+  let values = $state<Record<string, DialValue>>(DialStore.getValues(initialPanelId));
+  let presets = $state<Preset[]>(DialStore.getPresets(initialPanelId));
+  let activePresetId = $state<string | null>(DialStore.getActivePresetId(initialPanelId));
 
   const addScale = new Spring(1, { stiffness: 0.25, damping: 0.7 });
   const copyScale = new Spring(1, { stiffness: 0.25, damping: 0.7 });
@@ -24,11 +28,15 @@
   let copyTimeout: ReturnType<typeof setTimeout> | undefined;
 
   $effect(() => {
-    const unsub = DialStore.subscribe(panel.id, () => {
+    const syncPanelState = () => {
       values = DialStore.getValues(panel.id);
       presets = DialStore.getPresets(panel.id);
       activePresetId = DialStore.getActivePresetId(panel.id);
-    });
+    };
+
+    syncPanelState();
+
+    const unsub = DialStore.subscribe(panel.id, syncPanelState);
 
     return () => {
       unsub();

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
+
   const HEX_COLOR_REGEX = /^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$/;
 
   let { label, value, onChange } = $props<{
@@ -8,7 +10,7 @@
   }>();
 
   let isEditing = $state(false);
-  let editValue = $state(value);
+  let editValue = $state(untrack(() => value));
   let colorInputRef = $state<HTMLInputElement | null>(null);
 
   const expandShorthandHex = (hex: string) => {
@@ -67,7 +69,7 @@
       onclick={() => colorInputRef?.click()}
       title="Pick color"
       aria-label={`Pick color for ${label}`}
-    />
+    ></button>
 
     <input
       bind:this={colorInputRef}
