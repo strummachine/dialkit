@@ -35,8 +35,11 @@
 .dialkit-panel {
   position: fixed;
   z-index: 9999;
-  max-height: calc(100vh - 32px);
+  max-height: calc(100vh - max(16px, env(safe-area-inset-top, 0px)) - max(16px, env(safe-area-inset-bottom, 0px)));
   overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 /* Inline mode */
@@ -61,7 +64,7 @@
   padding: 10px 12px 12px 12px;
   transform: translateZ(0);
   transform-origin: top right;
-  max-height: calc(100vh - 80px);
+  max-height: calc(100vh - max(16px, env(safe-area-inset-top, 0px)) - max(16px, env(safe-area-inset-bottom, 0px)) - 48px);
   overflow-y: auto;
 }
 
@@ -113,25 +116,29 @@
   height: 100%;
 }
 
-/* Position variants */
+/* Position variants — safe-area aware */
 .dialkit-panel[data-position="top-right"] {
-  top: 16px;
-  right: 16px;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+  align-items: flex-end;
 }
 
 .dialkit-panel[data-position="top-left"] {
-  top: 16px;
-  left: 16px;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  left: max(16px, env(safe-area-inset-left, 0px));
+  align-items: flex-start;
 }
 
 .dialkit-panel[data-position="bottom-right"] {
-  bottom: 16px;
-  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+  align-items: flex-end;
 }
 
 .dialkit-panel[data-position="bottom-left"] {
-  bottom: 16px;
-  left: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  left: max(16px, env(safe-area-inset-left, 0px));
+  align-items: flex-start;
 }
 
 /* Folder */
