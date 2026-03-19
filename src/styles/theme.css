@@ -292,6 +292,8 @@
 .dialkit-slider-wrapper {
   position: relative;
   height: var(--dial-row-height);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .dialkit-slider {
